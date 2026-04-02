@@ -1,13 +1,13 @@
-import express = require("express");
+import express from "express";
+import { serverConfig } from "./config/index.js";
+import pingRouter from "./routers/ping.router.js";
 
 const app = express();
 
-const PORT: number = 5656; //explicitly define the type
 
-app.get("/ping", (req,res)=>{
-    res.send("This is a PONG..!!")
-})
+//Demo route handler
+app.use(pingRouter);
 
-app.listen(PORT, ()=> {
-    console.log(`Server is started on: http://loacalhost:${PORT}`);
+app.listen(serverConfig.PORT, ()=> {
+    console.log(`Server is started on: http://loacalhost:${serverConfig.PORT}`);
 })
